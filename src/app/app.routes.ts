@@ -43,15 +43,7 @@ export const routes: Routes = [
     ],
   },
 
-  {
-    ...noAuthGuards,
-    path: 'signin',
-    loadComponent: () =>
-      import('./pages/auth-pages/sign-in/sign-in.component').then(
-        (m) => m.SignInComponent,
-      ),
-    title: 'Sign In',
-  },
+
 
   {
     ...noAuthGuards,
