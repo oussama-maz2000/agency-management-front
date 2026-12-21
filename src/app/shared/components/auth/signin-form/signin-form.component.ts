@@ -14,6 +14,8 @@ import { State } from '../../../../core/data-access/store';
 import { RequestLogin } from '../../../../core/model/auth.model';
 import { CustomInputFieldComponent } from '../../form/input/custom-input-field.component';
 import { ButtonComponent } from '../../ui/button/button.component';
+import {email, Field, form, FormField, minLength, required} from "@angular/forms/signals";
+import {loginModel} from "../../../../core/model/auth/auth.model";
 
 @Component({
   selector: 'app-signin-form',
@@ -24,32 +26,39 @@ import { ButtonComponent } from '../../ui/button/button.component';
     FormsModule,
     ReactiveFormsModule,
     CustomInputFieldComponent,
+    FormField
+
   ],
   templateUrl: './signin-form.component.html',
   styles: ``,
 })
 export class SigninFormComponent {
   showPassword = false;
-  isChecked = false;
-  private fb = inject(FormBuilder);
   private store = inject(Store<State>);
   protected readonly loading = this.store.selectSignal(selectAppProp('loading'));
 
-  loginForm = this.fb.group({
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', Validators.required],
-  });
+
+
+  loginForm=form(loginModel,(path)=>{
+    required(path.email, { message: 'Email is required' });
+    email(path.email, { message: 'Invalid email format' });
+
+    required(path.password, { message: 'Password is required' });
+    minLength(path.password, 8, { message: 'At least 8 characters' });
+  })
 
   togglePasswordVisibility() {
     this.showPassword = !this.showPassword;
   }
 
-  onSignIn() {
-    if (this.loginForm.invalid) return;
-    this.store.dispatch(
-      AuthenticationActions.requestLogin({
-        request: this.loginForm.getRawValue() as RequestLogin,
-      }),
-    );
+  onSignIn(event:Event) {
+    event.preventDefault();
+    if (this.loginForm().invalid()) return;
+     this.store.dispatch(
+       AuthenticationActions.requestLogin({
+         request: this.loginForm().value() as RequestLogin,
+       }),
+     );
+    console.log("LOGIN FORM VALUES : ",this.loginForm().value() as RequestLogin)
   }
 }
