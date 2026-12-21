@@ -31,7 +31,6 @@ export const routes: Routes = [
       {
         path: '',
         pathMatch: 'full',
-        data: { permissions: ['users:crud'] },
         loadComponent: () =>
           import('./pages/dashboard/user/user.component').then(
             (m) => m.UserManagementComponent,
