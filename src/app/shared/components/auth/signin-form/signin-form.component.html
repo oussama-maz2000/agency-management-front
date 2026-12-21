@@ -1,0 +1,44 @@
+<main class="grid min-h-screen w-full bg-travel-canvas text-travel-ink lg:grid-cols-[minmax(0,1fr)_minmax(480px,0.92fr)] dark:bg-travel-night dark:text-white">
+  <section class="relative hidden overflow-hidden bg-travel-navy p-12 text-white lg:flex lg:flex-col lg:justify-between xl:p-16" aria-label="Bienvenue">
+    <div class="absolute -right-24 -top-28 h-96 w-96 rounded-full border border-white/10"></div>
+    <div class="absolute -right-10 -top-14 h-72 w-72 rounded-full border border-white/10"></div>
+    <div class="absolute bottom-32 left-12 h-px w-[75%] -rotate-12 bg-white/15"></div>
+    <div class="relative flex items-center gap-3">
+      <span class="flex size-11 items-center justify-center rounded-xl bg-travel-gold text-travel-navy" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 7-10 4 5 3-4 4 9H3Z"/><path d="M3 20h18"/></svg>
+      </span>
+      <span class="text-sm font-semibold tracking-[0.18em] uppercase">Espace de gestion</span>
+    </div>
+    <div class="relative max-w-xl">
+      <div class="mb-9 flex items-center gap-3 text-travel-gold-light"><span class="h-px w-10 bg-current"></span><span class="text-xs font-semibold tracking-[0.24em] uppercase">Votre espace de travail</span></div>
+      <h2 class="max-w-lg text-5xl leading-[1.1] font-semibold tracking-tight xl:text-6xl">Chaque voyage commence ici.</h2>
+      <p class="mt-7 max-w-md text-base leading-7 text-travel-panel-copy">Retrouvez vos outils et gardez le cap sur vos activités, depuis un seul espace.</p>
+      <div class="mt-16 flex items-center gap-4" aria-hidden="true"><span class="flex size-12 items-center justify-center rounded-full border border-travel-gold-light text-travel-gold-light">01</span><span class="h-px w-20 bg-white/30"></span><span class="size-2 rounded-full bg-travel-gold-light"></span><span class="h-px w-20 bg-white/30"></span><span class="size-2 rounded-full bg-white/30"></span></div>
+    </div>
+    <p class="relative text-xs tracking-wide text-travel-panel-muted">Un espace clair pour avancer sereinement.</p>
+  </section>
+
+  <section class="flex min-h-screen items-center justify-center px-5 py-16 sm:px-10 lg:px-14">
+    <div class="w-full max-w-[430px]">
+      <div class="mb-12 flex items-center gap-3 lg:hidden">
+        <span class="flex size-10 items-center justify-center rounded-xl bg-travel-navy text-travel-gold-light" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 7-10 4 5 3-4 4 9H3Z"/><path d="M3 20h18"/></svg></span>
+        <span class="text-xs font-semibold tracking-[0.16em] uppercase">Espace de gestion</span>
+      </div>
+      <span class="text-xs font-semibold tracking-[0.18em] text-travel-gold-text uppercase dark:text-travel-gold-light">Bon retour</span>
+      <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-[42px]">Se connecter</h1>
+      <p class="mt-4 text-sm leading-6 text-travel-copy dark:text-travel-copy-dark">Accédez à votre espace avec votre adresse e-mail et votre mot de passe.</p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSignIn()" class="mt-10 space-y-5">
+        <app-custom-input-field type="email" id="email" name="email" label="Adresse e-mail" placeholder="nom@exemple.com" formControlName="email" [control]="loginForm.get('email')" />
+        <div class="relative">
+          <app-custom-input-field [type]="showPassword ? 'text' : 'password'" id="password" name="password" label="Mot de passe" placeholder="Votre mot de passe" formControlName="password" [control]="loginForm.get('password')" className="pr-24" />
+          <button type="button" (click)="togglePasswordVisibility()" [attr.aria-label]="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'" [attr.aria-pressed]="showPassword" class="absolute right-3 top-[43px] rounded px-2 py-1 text-xs font-semibold text-travel-copy hover:text-travel-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-travel-gold-text dark:text-travel-copy-dark dark:hover:text-white">{{ showPassword ? 'Masquer' : 'Afficher' }}</button>
+        </div>
+        <div class="pt-3">
+          <app-button className="w-full !rounded-xl !bg-travel-navy !py-3.5 !font-semibold hover:!bg-travel-navy-hover focus-visible:!outline-2 focus-visible:!outline-offset-2 focus-visible:!outline-travel-gold-text dark:!bg-travel-gold dark:!text-travel-navy dark:hover:!bg-travel-gold-hover" [disabled]="loginForm.invalid || loading()" [loading]="loading()" (btnClick)="onSignIn()">Se connecter</app-button>
+        </div>
+      </form>
+      <p class="mt-9 border-t border-travel-border pt-6 text-center text-xs text-travel-copy-muted dark:border-white/10 dark:text-travel-copy-dark">Votre espace professionnel, à portée de main.</p>
+    </div>
+  </section>
+</main>
